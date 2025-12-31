@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Patient Predictions</title>
+    <link rel="stylesheet" href="../css/dashboard.css">
+</head>
+<body>
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="profile">
+            <img src="#" alt="Profile Picture">
+            <h3 id="userName">John Doe</h3>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="dashboard.html" onclick="navigate(event, 'dashboard.html')">📊 Dashboard</a></li>
+                <li><a href="prediction.html" onclick="navigate(event, 'prediction.html')">🔍 Prediction</a></li>
+                <li><a href="results.html" onclick="navigate(event, 'results.html')">🔄 Prediction Results</a></li>
+                <li><a href="../index.html" onclick="logout()">🚪 Logout</a></li>
+            </ul>
+        </nav>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <header class="appbar">
+            <button class="menu-btn" onclick="toggleSidebar()">☰</button>
+            <h1>Dashboard</h1>
+            <img src="#" alt="Logo" class="avatar">
+        </header>
+
+        <h2>Overview</h2>
+        <div class="dashboard-container">
+            
+            <div class="dashboard-stats">
+                <div class="stat-box">
+                    <h3>Total Predictions</h3>
+                    <p id="totalPredictions">0</p>
+                </div>
+                <div class="stat-box">
+                    <h3>Total Patients</h3>
+                    <p id="totalPatients">0</p>
+                </div>
+                <div class="stat-box">
+                    <h3>Total cancer patients</h3>
+                    <p id="totalCancerPredictions">0</p>
+                </div>
+            </div>
+        </div>
+        
+
+        <div class="patients-container">
+            <h2>Patients and Predictions</h2>
+            <table id="patientsTable">
+                <thead>
+                    <tr>
+                        <th>Patient ID</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Age</th>
+                        <th>Prediction</th>
+                        <th>Prediction Confidence</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Patient data rows will be dynamically added here -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script src="../js/dashboard.js"></script>
+</body>
+</html>

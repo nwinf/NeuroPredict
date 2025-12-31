@@ -1,0 +1,18 @@
+.venv/
+saved_models
+.ipynb_checkpoints/
+training/.ipynb_checkpoints/
+training/data/
+training/data (2)/
+*.zip
+*.png
+*.jpg
+*.jpeg
+*.h5
+*.tflite
+*.ckpt
+*.log
+.DS_Store
+*.zip
+training/data.zip
+training/data.zip

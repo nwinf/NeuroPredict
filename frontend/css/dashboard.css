@@ -1,0 +1,225 @@
+/* Reset Styles */
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    display: flex;
+    height: 100vh;
+}
+
+/* Sidebar Styling */
+.sidebar {
+    width: 250px;
+    height: 100vh;
+    background: #2C3E50;
+    color: white;
+    position: fixed;
+    left: 0;
+    top: 0;
+    padding-top: 20px;
+    transition: 0.3s ease-in-out;
+}
+
+/*Adden hidden for toggle */
+.sidebar.hidden {
+    display: none;
+}
+
+.sidebar .profile {
+    text-align: center;
+    padding: 20px;
+}
+
+.sidebar .profile img {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    border: 3px solid white;
+}
+
+.sidebar .profile h3 {
+    margin-top: 10px;
+    font-size: 18px;
+}
+
+.sidebar nav ul {
+    list-style-type: none;
+    padding: 0;
+}
+
+.sidebar nav ul li {
+    padding: 15px;
+    text-align: left;
+}
+
+.sidebar nav ul li a {
+    color: white;
+    text-decoration: none;
+    display: block;
+    font-size: 16px;
+}
+
+.sidebar nav ul li a:hover {
+    background: #34495E;
+    padding-left: 10px;
+}
+
+/* Main Content */
+.main-content {
+    margin-left: 250px;
+    width: 100%;
+    padding: 20px;
+    transition: 0.3s ease-in-out;
+}
+
+/* App Bar */
+.appbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #34495E;
+    color: white;
+    padding: 15px;
+}
+
+.appbar h1 {
+    margin: 0;
+    font-size: 22px;
+}
+
+.appbar .avatar {
+    width: 50px;
+    height: 50px;
+}
+
+/* Dashboard Stats */
+.dashboard-container {
+    margin-top: 30px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+}
+
+
+.dashboard-stats {
+    display: flex;
+    justify-content: space-between; /* Evenly distribute the boxes */
+    align-items: center; /* Align them vertically */
+    gap: 20px; /* Space between the boxes */
+    margin-bottom: 20px; /* Space below the stats section */
+}
+
+.stat-box {
+    background: #34495E;
+    color: white;
+    padding: 20px;
+    border-radius: 10px;
+    width: 30%; /* Ensures three fit in one row */
+    text-align: center;
+    min-width: 200px; /* Ensures proper sizing */
+}
+
+
+
+
+.stat-box h3 {
+    margin: 0;
+    font-size: 18px;
+}
+
+.stat-box p {
+    font-size: 24px;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+/* Patients Table */
+.patients-container {
+    margin-top: 40px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+th, td {
+    border: 1px solid #ddd;
+    padding: 10px;
+    text-align: center;
+}
+
+th {
+    background: #2980B9;
+    color: white;
+}
+
+td {
+    background: #f9f9f9;
+}
+
+/* Loading Indicator */
+.hidden {
+    display: none;
+}
+
+.loader {
+    width: 40px;
+    height: 40px;
+    border: 5px solid #f3f3f3;
+    border-top: 5px solid #3498db;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin: 10px auto;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Sidebar Toggle */
+.menu-btn {
+    display: none;
+    font-size: 20px;
+    padding: 10px;
+    background: #2980B9;
+    color: white;
+    border: none;
+    cursor: pointer;
+
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    z-index: 1000;
+}
+
+/* Responsive Design */
+@media screen and (max-width: 768px) {
+    .sidebar {
+        width: 0;
+        overflow: hidden;
+    }
+    
+    .main-content {
+        margin-left: 0;
+    }
+
+    .menu-btn {
+        display: block;
+    }
+
+
+    .dashboard-stats {
+        flex-direction: column; /* Stack stat boxes */
+        align-items: center;
+    }
+
+    .stat-box {
+        width: 90%; /* Full width */
+    }
+
+    .patients-container {
+        overflow-x: auto; /* Enable horizontal scrolling */
+    }
+}

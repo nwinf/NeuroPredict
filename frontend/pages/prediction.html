@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Upload and Classification</title>
+    <link rel="stylesheet" href="../css/prediction.css">
+</head>
+<body>
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="profile">
+            <img src="images/profile.jpg" alt="Profile Picture">
+            <h3 id="userName">John Doe</h3>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="dashboard.html" onclick="navigate(event, 'dashboard.html')">📊 Dashboard</a></li>
+                <li><a href="prediction.html" onclick="navigate(event, 'prediction.html')">🔍 Prediction</a></li>
+                <li><a href="results.html" onclick="navigate(event, 'results.html')">🔄 Prediction Results</a></li>
+                <li><a href="login.html" onclick="logout()">🚪 Logout</a></li>
+            </ul>
+        </nav>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <header class="appbar">
+            <button class="menu-btn" onclick="toggleSidebar()">☰</button>
+            <h1>Brain Cancer Prediction</h1>
+            <img src="images/cblogo.PNG" alt="Logo" class="avatar">
+        </header>
+
+        <div class="upload-container">
+            <h2>Upload Image for Classification</h2>
+            <input type="file" id="fileInput" accept="image/*">
+            <button id="uploadButton">Upload</button>
+            <div id="imagePreview"></div>
+        </div>
+
+        <div id="loading" class="hidden">
+            <p>Processing...</p>
+            <div class="loader"></div>
+        </div>
+
+        <div id="resultContainer" class="hidden">
+            <h2>Classification Result</h2>
+            <table>
+                <tr>
+                    <th>Label</th>
+                    <th>Confidence</th>
+                </tr>
+                <tr>
+                    <td id="classLabel">-</td>
+                    <td id="confidence">-</td>
+                </tr>
+            </table>
+            <button id="clearButton">Clear</button>
+        </div>
+    </div>
+
+    <script src="../js/prediction.js"></script>
+</body>
+</html>
